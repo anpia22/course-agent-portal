@@ -16,11 +16,14 @@ const checkEnvironment = () => {
     fatal.push('JWT_SECRET is too short or looks like a placeholder (use at least 32 random characters).');
   }
 
-  if (!process.env.DB_NAME) warn.push('DB_NAME is not set (using the default "agent_portal").');
-  if (!process.env.DB_PASSWORD) {
-    (isProd ? fatal : warn).push('DB_PASSWORD is not set.');
-  } else if (isProd && process.env.DB_PASSWORD.length < 12) {
-    warn.push('DB_PASSWORD is shorter than 12 characters. Use a long random database password in production.');
+  const hasDbUrl = Boolean(process.env.DATABASE_URL);
+  if (!hasDbUrl) {
+    if (!process.env.DB_NAME) warn.push('DB_NAME is not set (using the default "agent_portal").');
+    if (!process.env.DB_PASSWORD) {
+      (isProd ? fatal : warn).push('DB_PASSWORD is not set.');
+    } else if (isProd && process.env.DB_PASSWORD.length < 12) {
+      warn.push('DB_PASSWORD is shorter than 12 characters. Use a long random database password in production.');
+    }
   }
 
   if (isProd) {
