@@ -149,6 +149,7 @@ app.use('/api/search', searchRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/staff', staffRoutes);
 app.use('/api/student-links', require('./routes/studentLinkRoutes'));
+app.use('/api/student-services', require('./routes/studentServiceRoutes'));
 
 // Error handling middleware
 app.use((err, req, res, next) => {
@@ -351,6 +352,10 @@ const startServer = async () => {
         await sequelize.query(`ALTER TYPE "enum_Applications_pipelineStage" ADD VALUE IF NOT EXISTS '${value}'`);
       } catch (e) { /* fresh database: sync creates the type with every value */ }
     }
+    // The Student Service staff role. As above, a fresh database gets it from sync.
+    try {
+      await sequelize.query(`ALTER TYPE "enum_Users_staffRole" ADD VALUE IF NOT EXISTS 'student_service'`);
+    } catch (e) { /* fresh database */ }
     console.log(`🔄 Synchronizing PostgreSQL database schema (alter: ${alter})...`);
     await sequelize.sync({ alter });
     if (!alter) {

@@ -22,7 +22,7 @@ Last checked: 25 Nov 2026.
 
 | Item | What exists | What is missing |
 |---|---|---|
-| Student service | Flight details, ticket upload, tick boxes for pickup, transport and accommodation | A separate module to manage arrivals, pickup, accommodation and transport |
+| Student service | First version of the module (not yet tested in the running app) | Testing, Nixon's team's feedback, room tracking if wanted |
 | WhatsApp | Agent can message a student; chat links between agents and QStudy | Button for staff to WhatsApp a student |
 | Email | Invites, password reset, notifications | Company inbox and editable email templates |
 | Reporting | Dashboard charts, per-agent report page | Reporting at Meritto's level; no export seen on the agent report |
@@ -37,10 +37,15 @@ Last checked: 25 Nov 2026.
 - [ ] Scan a new invite QR code with a phone to confirm it opens the registration page
 
 ### 2. Student service (due December 2026)
-- [ ] Student arrival tracking
-- [ ] Airport pickup
-- [ ] Accommodation: who wants it, and managing it
-- [ ] Transport arrangements
+First version built 26 Nov 2026 (Student Service page for the team, super admin and agents):
+
+- [x] Student arrival tracking (uses arrival details from the visa pipeline)
+- [x] Airport pickup: driver, phone, status
+- [x] Accommodation: who wants it, place, address, move-in date, status (no room or capacity tracking)
+- [x] Transport arrangements: date, from, to, status
+- [x] **Student Service** staff role, limited to student service, news, notifications and settings
+- [ ] Test in the running app: create a Student Service account on the Team page, then request and arrange a service
+- [ ] Confirm the fields and statuses with Nixon's team
 
 ### 3. Sales staff and students
 - [x] Login for every sales staff member (existing staff roles on the Team page)

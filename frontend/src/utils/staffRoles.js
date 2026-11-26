@@ -3,6 +3,7 @@ export const STAFF_ROLE_LABELS = {
   head_recruitment: 'Head of Recruitment',
   head_admission: 'Head of Admission',
   accounts: 'Accounts/Finance',
+  student_service: 'Student Service',
 };
 
 export const getRoleLabel = (user) => {

@@ -56,7 +56,7 @@ const User = sequelize.define('User', {
   },
   // Staff position for role 'admin' users. null = super admin (full access).
   staffRole: {
-    type: DataTypes.ENUM('account_manager', 'head_recruitment', 'head_admission', 'accounts'),
+    type: DataTypes.ENUM('account_manager', 'head_recruitment', 'head_admission', 'accounts', 'student_service'),
     allowNull: true
   },
   // For staff: the code in their permanent student registration link / QR code

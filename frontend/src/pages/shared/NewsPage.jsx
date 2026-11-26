@@ -58,8 +58,9 @@ const categoryStyle = {
 
 const NewsPage = () => {
   const { news, createNews, updateNews, deleteNews } = useData();
-  const { isAdmin } = useAuth();
-  const admin = isAdmin();
+  const { isAdmin, user } = useAuth();
+  // The Student Service role only reads news
+  const admin = isAdmin() && user?.staffRole !== 'student_service';
 
   const [filter, setFilter] = useState('all');
   const [query, setQuery] = useState('');

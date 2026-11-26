@@ -252,8 +252,14 @@ export const DataProvider = ({ children }) => {
   const refreshData = useCallback(async () => {
     setLoading(true);
     try {
+      // The Student Service role may only read news and its own notifications
+      if (userRef.current?.staffRole === 'student_service') {
+        await Promise.all([fetchNews(), fetchNotifications()]);
+        setInitialized(true);
+        return;
+      }
       await Promise.all([
-        fetchAgents(), 
+        fetchAgents(),
         fetchNews(), 
         fetchStudents(), 
         fetchStats(), 

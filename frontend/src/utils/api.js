@@ -275,6 +275,14 @@ export const studentLinkAPI = {
   register: (code, formData) => api.post(`/student-links/${code}/register`, formData, { headers: { 'Content-Type': 'multipart/form-data' } })
 };
 
+// Arrivals, airport pickup, accommodation and transport
+export const studentServiceAPI = {
+  getAll: () => api.get('/student-services'),
+  searchStudents: (search) => api.get('/student-services/students', { params: { search } }),
+  save: (studentId, data) => api.put(`/student-services/${studentId}`, data),
+  downloadTicket: (studentId) => api.get(`/student-services/${studentId}/ticket`, { responseType: 'blob' })
+};
+
 export const studentAPI = {
   getAll: (params = {}) => api.get('/students', { params }),
   getById: (id) => api.get(`/students/${id}`),

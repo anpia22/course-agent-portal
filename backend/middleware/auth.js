@@ -9,6 +9,16 @@ const isTokenStale = (decoded, user) => {
 };
 exports.isTokenStale = isTokenStale;
 
+// The Student Service role only does student service. Many endpoints let any admin in, so this role
+// is held to a list of what it may call instead of relying on each route to turn it away.
+const studentServiceMayCall = (req) => {
+  const path = String(req.originalUrl || '').split('?')[0].toLowerCase();
+  const under = (prefix) => path === prefix || path.startsWith(`${prefix}/`);
+  if (['/api/auth', '/api/notifications', '/api/student-services'].some(under)) return true;
+  return req.method === 'GET' && under('/api/news');
+};
+exports.studentServiceMayCall = studentServiceMayCall;
+
 // Protect routes - verify JWT token
 exports.protect = async (req, res, next) => {
   if (req.method === 'OPTIONS') return next();
@@ -69,6 +79,10 @@ exports.protect = async (req, res, next) => {
         });
       }
 
+      if (user.role === 'admin' && user.staffRole === 'student_service' && !studentServiceMayCall(req)) {
+        return res.status(403).json({ success: false, detail: 'Your role only has access to Student Service.' });
+      }
+
       // Attach user to request
       req.user = user;
       // So the audit log knows who made any change during this request
@@ -108,7 +122,7 @@ exports.restrictTo = (...roles) => {
   };
 };
 
-const STAFF_ROLES = ['account_manager', 'head_recruitment', 'head_admission', 'accounts'];
+const STAFF_ROLES = ['account_manager', 'head_recruitment', 'head_admission', 'accounts', 'student_service'];
 exports.STAFF_ROLES = STAFF_ROLES;
 
 const deny = (res, detail) => res.status(403).json({ success: false, detail });

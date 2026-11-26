@@ -19,6 +19,7 @@ import {
   Percent,
   ScrollText,
   ShieldCheck,
+  PlaneLanding,
   User,
   Search,
   ExternalLink
@@ -385,6 +386,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
         { to: '/admin/agents', icon: Users, label: 'Agents', isHierarchicalAgents: true, staffRoles: ['account_manager', 'head_recruitment', 'head_admission'] },
         { to: '/admin/students', icon: GraduationCap, label: 'Students', isHierarchicalStudents: true, staffRoles: ['account_manager', 'head_recruitment', 'head_admission'] },
         { to: '/admin/invoices', icon: FileText, label: 'Invoices', staffRoles: ['head_admission', 'accounts', 'finance'] },
+        { to: '/admin/student-service', icon: PlaneLanding, label: 'Student Service', staffRoles: ['student_service'] },
       ]
     },
     {
@@ -424,6 +426,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
       title: 'Admissions', links: [
         { to: '/agent/students', icon: GraduationCap, label: 'Students', isHierarchicalStudents: true },
         { to: '/agent/invoices', icon: FileText, label: 'Invoices' },
+        { to: '/agent/student-service', icon: PlaneLanding, label: 'Student Service' },
       ]
     },
     {
@@ -450,7 +453,10 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
   const sections = (isAdmin() ? adminSections : agentSections)
     .map((section) => ({
       ...section,
-      links: section.links.filter((link) => !link.staffRoles || hasStaffRole(user, ...link.staffRoles)),
+      links: section.links
+        .filter((link) => !link.staffRoles || hasStaffRole(user, ...link.staffRoles))
+        .filter((link) => user?.staffRole !== 'student_service'
+          || ['/admin/student-service', '/admin/news', '/admin/settings'].includes(link.to)),
     }))
     .filter((section) => section.links.length > 0);
 

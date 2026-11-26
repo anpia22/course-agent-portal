@@ -37,6 +37,12 @@ const DashboardLayout = ({ requiredRole }) => {
     return <Navigate to={redirectPath} replace />;
   }
 
+  // The Student Service role has only these pages; the API refuses it everything else
+  if (user?.staffRole === 'student_service'
+    && !/^\/admin\/(student-service|news|notifications|settings)(\/|$)/.test(location.pathname)) {
+    return <Navigate to="/admin/student-service" replace />;
+  }
+
   return (
     <div className="min-h-screen bg-background" data-testid="dashboard-layout">
       {/* Mobile Sidebar Overlay */}

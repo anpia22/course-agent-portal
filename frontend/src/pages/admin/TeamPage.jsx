@@ -17,9 +17,10 @@ const ROLE_BLURB = {
   head_recruitment: 'Verifies agent applications.',
   head_admission: 'Final approval, contracts, visa stages, invoices, university content.',
   accounts: 'Records payments and pays agents.',
+  student_service: 'Arrivals, airport pickup, accommodation and transport. No access to other areas.',
   super: 'Full access, including this page.'
 };
-const ROLE_ORDER = ['super', 'head_admission', 'head_recruitment', 'accounts', 'account_manager'];
+const ROLE_ORDER = ['super', 'head_admission', 'head_recruitment', 'accounts', 'account_manager', 'student_service'];
 const roleKey = (s) => s.staffRole || 'super';
 const roleName = (s) => (s.staffRole ? STAFF_ROLE_LABELS[s.staffRole] : 'Super Admin');
 

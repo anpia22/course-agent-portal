@@ -20,7 +20,8 @@ import {
   ShieldCheck,
   Award,
   ScrollText,
-  UsersRound
+  UsersRound,
+  PlaneLanding
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
@@ -63,10 +64,14 @@ export const MobileBottomNav = () => {
     { to: '/admin/invoices', label: 'Invoices', icon: FileText, staffRoles: ['head_admission', 'accounts', 'finance'] },
   ].filter(tab => !tab.staffRoles || hasStaffRole(user, ...tab.staffRoles));
 
-  const primaryTabs = isAgent ? agentTabs : adminTabs;
+  const isStudentService = user?.staffRole === 'student_service';
+  const studentServiceTabs = [{ to: '/admin/student-service', label: 'Service', icon: PlaneLanding }];
+
+  const primaryTabs = isAgent ? agentTabs : isStudentService ? studentServiceTabs : adminTabs;
 
   // Items shown inside the "More" bottom sheet
   const agentMoreLinks = [
+    { to: '/agent/student-service', label: 'Student Service', icon: PlaneLanding, desc: 'Arrivals, pickup & accommodation' },
     { to: '/agent/universities', label: 'Universities', icon: Building2, desc: 'Partner universities & admissions' },
     { to: '/agent/programs', label: 'Programs & Courses', icon: BookOpen, desc: 'Degrees, diplomas & fees' },
     { to: '/agent/commission', label: 'Commission Rates', icon: Percent, desc: 'Institutional reward tiers' },
@@ -90,7 +95,16 @@ export const MobileBottomNav = () => {
     { to: '/admin/settings', label: 'System Settings', icon: Settings, desc: 'Preferences & governance' },
   ];
 
-  const moreLinks = isAgent ? agentMoreLinks : adminMoreLinks;
+  // The super admin also reaches student service from here
+  if (user?.role === 'admin' && !user.staffRole) {
+    adminMoreLinks.unshift({ to: '/admin/student-service', label: 'Student Service', icon: PlaneLanding, desc: 'Arrivals, pickup & accommodation' });
+  }
+
+  const moreLinks = isAgent
+    ? agentMoreLinks
+    : isStudentService
+      ? adminMoreLinks.filter((l) => ['/admin/news', '/admin/settings'].includes(l.to))
+      : adminMoreLinks;
 
   const isTabActive = (tab) => {
     if (tab.matchPrefix) {
