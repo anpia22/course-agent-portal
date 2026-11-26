@@ -24,6 +24,7 @@ import {
 } from '../../constants/status';
 import StudentRejectionModal from '../../components/modals/StudentRejectionModal';
 import DocumentReviewDialog from '../../components/modals/DocumentReviewDialog';
+import WhatsAppButton from '../../components/common/WhatsAppButton';
 
 const StudentDetailsPage = () => {
   const { studentId: id } = useParams();
@@ -618,6 +619,13 @@ const StudentDetailsPage = () => {
           >
             <RefreshCw className="w-4 h-4 mr-1.5" /> Refresh
           </Button>
+          {isAdmin() && (
+            <WhatsAppButton
+              phone={getStudentFieldValue('phone', 'phone')}
+              studentName={getStudentFieldValue('name', 'name')}
+              className="h-10 px-4"
+            />
+          )}
           {isAdmin() && (
             <Button
               className="h-10 px-5 bg-[#042C53] hover:bg-[#0C447C] font-bold rounded-lg shadow-sm text-xs"

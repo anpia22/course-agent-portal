@@ -14,6 +14,7 @@ import { hasStaffRole } from '../../utils/staffRoles';
 import { toast } from 'sonner';
 import StudentRegistrationModal from '../../components/modals/StudentRegistrationModal';
 import StudentLinkDialog from '../../components/modals/StudentLinkDialog';
+import WhatsAppButton from '../../components/common/WhatsAppButton';
 import { AgencyLogo } from '../../components/common/AgencyLogo';
 import DocumentReviewDialog from '../../components/modals/DocumentReviewDialog';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../../components/ui/dialog';
@@ -1228,6 +1229,12 @@ const StudentsPage = () => {
                 <button className="p-1.5 rounded-lg hover:bg-gray-100 text-[#6B7280]" onClick={() => setSelectedStudentId(null)}><X size={18} /></button>
               </div>
             </div>
+
+            <WhatsAppButton
+              phone={getStudentValue(selectedStudent, 'phone', 'Phone Number')}
+              studentName={getStudentName(selectedStudent)}
+              className="mb-4"
+            />
 
             {/* Student Verification Summary Box */}
             <div className="p-4 bg-[#F9FAFB] border border-[#E5E7EB] rounded-xl mb-6 flex items-center justify-between">

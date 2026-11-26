@@ -13,6 +13,7 @@ const ROLE = {
   hor: { name: 'Head of Recruitment', color: '#6D28D9', tint: '#F5F3FF' },
   hoa: { name: 'CEO / Head of Admission', color: '#B45309', tint: '#FFFBEB' },
   acc: { name: 'Accounts/Finance', color: '#047857', tint: '#ECFDF5' },
+  ss: { name: 'Student Service', color: '#0E7490', tint: '#ECFEFF' },
   sa: { name: 'Super Admin', color: '#0F172A', tint: '#E2E8F0' },
 };
 
@@ -29,6 +30,8 @@ const ROLE_CARDS = [
       'Make acceptance / visa payment and upload tuition fee payment proof',
       'Raise/upload invoices and fix any marked Needs amendment',
       'View assigned Malaysian universities, programs and published commissions',
+      'Once active, share a student registration link / QR code (students are filed under the agent)',
+      'Give arrival details and request airport pickup, accommodation or transport for own students',
     ],
   },
   {
@@ -39,7 +42,8 @@ const ROLE_CARDS = [
       'Start the review of a new agent application and recommend to Head of Recruitment',
       'Verify student registration documents (passport, photo, results) and move to application stage',
       'Send an agent or student file back for correction when documents are incomplete',
-      'Works only with their dedicated assigned agents and their students',
+      'Share a personal student registration link / QR code for direct students',
+      'Works only with their dedicated assigned agents, those agents\' students and own direct students',
     ],
   },
   {
@@ -50,6 +54,7 @@ const ROLE_CARDS = [
       'Approve or reject an agent application at recruitment verification stage',
       'Send an application back for correction',
       'View all agents and students across the portal and filter by Account Manager',
+      'Share a personal student registration link / QR code for direct students',
     ],
   },
   {
@@ -62,6 +67,7 @@ const ROLE_CARDS = [
       'Advance student applications through Visa stages (5% → 15% → 35% → 70% → eVAL → Airport Pickup & Accommodation → Arrival → Health Check → Registration)',
       'Accept or reject tuition fee payment proof and complete Visa 100% endorsement',
       'Approve invoices or mark Needs amendment, and manage Malaysian universities, programs & commissions',
+      'Share a personal student registration link / QR code for direct students',
     ],
   },
   {
@@ -72,6 +78,17 @@ const ROLE_CARDS = [
       'Process approved invoices and release payment to agent after university clearance',
       'Upload bank transfer / payment slip',
       'Cancel or replace a payoff when required',
+    ],
+  },
+  {
+    key: 'ss',
+    purpose: 'Looks after students\' arrival in Malaysia.',
+    points: [
+      'See arrivals with date, flight, airport and ticket',
+      'Arrange airport pickup and record the driver and phone number',
+      'Arrange accommodation and record the place, address and move-in date',
+      'Arrange transport and keep each status up to date',
+      'Access is limited to Student Service, news, notifications and own settings',
     ],
   },
   {
@@ -123,7 +140,7 @@ const PHASES = [
       ['agent', 'Uploads proof of tuition fee payment'],
       ['hoa', 'Admission accepts the tuition fee proof and gives final endorsement (Visa 100%), unlocking Issue Invoice'],
     ],
-    note: 'Only confirmed applications come in, not enquiries. All partner universities are in Malaysia.',
+    note: 'Staff and agents register confirmed applications only. Students who register themselves through a link have no application until their details are checked. All partner universities are in Malaysia.',
   },
   {
     title: 'Invoice and payment',
@@ -136,6 +153,17 @@ const PHASES = [
       ['acc', 'Processes the invoice and releases payment to the agent after university clearance (uploading the payment slip)'],
     ],
     note: 'If the university has not paid yet, Head of Admission can allow early payment. Accounts/Finance can cancel a payoff and issue a replacement.',
+  },
+  {
+    title: 'Student arrival and services',
+    result: 'Ends with the student picked up and settled.',
+    steps: [
+      ['agent', 'Gives the arrival details and ticks the services needed (airport pickup, accommodation, transport)'],
+      ['ss', 'Student Service is notified and checks the arrival date, flight and airport'],
+      ['ss', 'Assigns the pickup driver and arranges accommodation and transport'],
+      ['ss', 'Updates each status; the agent is notified and can see the arrangements'],
+    ],
+    note: 'This runs alongside the visa stages. Super Admin can do the Student Service steps too.',
   },
 ];
 
@@ -195,7 +223,7 @@ const INVOICE_STATUS = [
 
 const FILTERS = [
   { key: 'all', label: 'All roles' },
-  ...['agent', 'am', 'hor', 'hoa', 'acc'].map((k) => ({ key: k, label: ROLE[k].name })),
+  ...['agent', 'am', 'hor', 'hoa', 'acc', 'ss'].map((k) => ({ key: k, label: ROLE[k].name })),
 ];
 
 const buildPlainTextSummary = () => {

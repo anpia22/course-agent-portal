@@ -23,7 +23,7 @@ Last checked: 25 Nov 2026.
 | Item | What exists | What is missing |
 |---|---|---|
 | Student service | First version of the module (not yet tested in the running app) | Testing, Nixon's team's feedback, room tracking if wanted |
-| WhatsApp | Agent can message a student; chat links between agents and QStudy | Button for staff to WhatsApp a student |
+| WhatsApp | Agents and staff can message a student; chat links between agents and QStudy | Testing |
 | Email | Invites, password reset, notifications | Company inbox and editable email templates |
 | Reporting | Dashboard charts, per-agent report page | Reporting at Meritto's level; no export seen on the agent report |
 | Direct students | Staff add by hand, or students register through a staff link (not yet tested in the running app) | Event registration |
@@ -49,7 +49,7 @@ First version built 26 Nov 2026 (Student Service page for the team, super admin 
 
 ### 3. Sales staff and students
 - [x] Login for every sales staff member (existing staff roles on the Team page)
-- [ ] Permanent QR code/link per staff member for **agents** (agent links are still single-use)
+- Not doing: permanent QR code/link per staff member for **agents** (decided 26 Nov 2026; agent links stay single-use). Vijay asked for it, so confirm with them.
 - [x] Permanent QR code/link per staff member for **direct students** (Students page > My Student Link; built 26 Nov 2026)
 - [x] Student self-registration form, auto-assigned to that staff member; no student login, and no application is created until staff review
 - [x] Same student link for **activated agents** (My Students page > Invite Student)
@@ -68,7 +68,7 @@ First version built 26 Nov 2026 (Student Service page for the team, super admin 
 - [ ] Reminders
 - [ ] Email system and templates
 - [ ] Company email linked to the portal
-- [ ] WhatsApp button for staff to message students
+- [x] WhatsApp button for staff to message students (student panel and student details page; not yet tested in the running app)
 
 ### 6. Other
 - [ ] Chatbot with auto-reply (no chatbot found in this project; confirm with Ankush where the existing one is)
