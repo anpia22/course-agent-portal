@@ -1,0 +1,84 @@
+# Q-Study Agent Portal: Implementation Status
+
+Source: Q-Study demo meeting, 25 Nov 2026.
+Last checked: 25 Nov 2026.
+
+**How this was checked:** by reading the code. The frontend builds and the backend files pass a syntax check. The app was **not** run or clicked through, so "Built" means the code is there, not that it has been tested.
+
+**Priority from Vijay:** finish the agent portal first. The student service module is also needed by **December 2026** (January sales depend on it).
+
+---
+
+## Implemented
+
+- [x] **Agent invite link and QR code**: single-use, personal to each agent, auto-assigns the Account Manager
+- [x] **Agent online registration**: details, documents, bank details, declaration
+- [x] **Agent review and approval**
+- [x] **Agent contract**: issue and upload the signed copy
+- [x] **Agent e-certificate**
+- [x] **University visibility per agent**: all Malaysian universities or a chosen list (Super Admin or Head of Admission)
+
+## Partly implemented
+
+| Item | What exists | What is missing |
+|---|---|---|
+| Student service | Flight details, ticket upload, tick boxes for pickup, transport and accommodation | A separate module to manage arrivals, pickup, accommodation and transport |
+| WhatsApp | Agent can message a student; chat links between agents and QStudy | Button for staff to WhatsApp a student |
+| Email | Invites, password reset, notifications | Company inbox and editable email templates |
+| Reporting | Dashboard charts, per-agent report page | Reporting at Meritto's level; no export seen on the agent report |
+| Direct students | Staff add by hand, or students register through a staff link (not yet tested in the running app) | Event registration |
+
+## To implement
+
+### 1. Security fixes (do first)
+- [x] Remove the test logins and passwords shown on the login page (code changed, not yet deployed)
+- [ ] Change those passwords on every real server (they were shown on the login page and are still in git history)
+- [x] Generate QR codes inside the app, so invite links are no longer sent to `api.qrserver.com` (code changed, not yet deployed)
+- [ ] Scan a new invite QR code with a phone to confirm it opens the registration page
+
+### 2. Student service (due December 2026)
+- [ ] Student arrival tracking
+- [ ] Airport pickup
+- [ ] Accommodation: who wants it, and managing it
+- [ ] Transport arrangements
+
+### 3. Sales staff and students
+- [x] Login for every sales staff member (existing staff roles on the Team page)
+- [ ] Permanent QR code/link per staff member for **agents** (agent links are still single-use)
+- [x] Permanent QR code/link per staff member for **direct students** (Students page > My Student Link; built 26 Nov 2026)
+- [x] Student self-registration form, auto-assigned to that staff member; no student login, and no application is created until staff review
+- [x] Same student link for **activated agents** (My Students page > Invite Student)
+- [x] Share buttons (device share menu, WhatsApp, Messages, Email, Telegram, Download QR) on student and agent registration links
+- [ ] Test it in the running app: open the link on a phone, register, check the student, documents and notification, then deploy
+
+### 4. Roles, commission and events
+- [ ] Split agent commission and staff commission
+- [ ] Show commission only to permitted roles (all staff roles see the menu item now)
+- [ ] Event manager role
+- [ ] Event QR code or registration form that saves students to the database
+
+### 5. Replacing Meritto (Meritto ends around June 2027)
+- [ ] Reporting (keep it simple)
+- [ ] SMS
+- [ ] Reminders
+- [ ] Email system and templates
+- [ ] Company email linked to the portal
+- [ ] WhatsApp button for staff to message students
+
+### 6. Other
+- [ ] Chatbot with auto-reply (no chatbot found in this project; confirm with Ankush where the existing one is)
+- [ ] Knowledge Center: 3 or 4 role guides and 1 or 2 process videos (suggested by Ankush)
+- [ ] Delete the temporary files committed under `frontend/%TEMP%/`
+
+## Outside the agent portal
+
+- [ ] University event booking with invoices and attendee numbers
+- [ ] Website revamp: shorter, translation fixed, staff email login, event registration, possibly the CRM
+- [ ] SEO proposal (Ankush says it is already shared)
+- [ ] Hosting and domains: go through **Kabir**; Nixon to share the domain list
+
+## Open questions
+
+- What exactly should the event module cover? Vijay will explain later.
+- Which server and domain will host the portal?
+- What does "finish the agent portal first" include, given the December date for student service?

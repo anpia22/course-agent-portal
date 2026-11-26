@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Copy, Check, QrCode, Send } from 'lucide-react';
 import { toast } from 'sonner';
+import { QRCodeSVG } from 'qrcode.react';
 import InviteAgentDialog from '../../components/modals/InviteAgentDialog';
 
 // Design: "Roles & Responsibilities page-html/Main.dc.html".
@@ -315,10 +316,12 @@ const RolesGuidePage = () => {
             </p>
           </div>
           <div className="flex items-center gap-4 bg-white p-3 rounded-xl border border-slate-200 shrink-0">
-            <img
-              src={`https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=${encodeURIComponent(sampleRegUrl)}`}
-              alt="Portal QR Code"
-              className="w-20 h-20 rounded border border-slate-100 p-1"
+            <QRCodeSVG
+              value={sampleRegUrl}
+              size={80}
+              marginSize={2}
+              title="Portal QR Code"
+              className="w-20 h-20 rounded border border-slate-100"
             />
             <div className="text-xs text-slate-600 space-y-1.5 max-w-[200px]">
               <div className="font-bold text-slate-900">Scan QR to Register</div>

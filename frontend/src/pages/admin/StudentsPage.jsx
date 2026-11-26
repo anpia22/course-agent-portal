@@ -6,13 +6,14 @@ import {
   ChevronRight, ChevronLeft, FileText, CheckCircle2, AlertCircle,
   X, MessageSquare, Bell, ArrowUpRight,
   Pencil, LayoutGrid, List, Shield, Clock, XCircle,
-  Check, Filter, RefreshCw, GraduationCap, Briefcase
+  Check, Filter, RefreshCw, GraduationCap, Briefcase, QrCode
 } from 'lucide-react';
 import { useData } from '../../context/DataContext';
 import { useAuth } from '../../context/AuthContext';
 import { hasStaffRole } from '../../utils/staffRoles';
 import { toast } from 'sonner';
 import StudentRegistrationModal from '../../components/modals/StudentRegistrationModal';
+import StudentLinkDialog from '../../components/modals/StudentLinkDialog';
 import { AgencyLogo } from '../../components/common/AgencyLogo';
 import DocumentReviewDialog from '../../components/modals/DocumentReviewDialog';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../../components/ui/dialog';
@@ -125,6 +126,7 @@ const StudentsPage = () => {
       }, { replace: true });
     }
   };
+  const [showLinkDialog, setShowLinkDialog] = useState(false);
   const [displayMode, setDisplayMode] = useState('table');
   const [page, setPage] = useState(1);
   const PAGE_SIZE = 20;
@@ -347,7 +349,10 @@ const StudentsPage = () => {
     if (!agentId) return 'Admin / Direct';
     if (typeof agentId === 'object' && agentId !== null) return agentId.name || 'Admin';
     const agent = agents.find(a => a.id === agentId || a._id === agentId);
-    return agent?.name || 'Unknown Agent';
+    if (agent?.name) return agent.name;
+    // Direct students belong to a staff member, who is not in the agents list
+    const owner = students.find(s => s.agent && String(s.agent.id) === String(agentId))?.agent;
+    return owner?.name || 'Unknown Agent';
   };
 
   // Derived Data & Filtering
@@ -530,6 +535,14 @@ const StudentsPage = () => {
           >
             <Download size={14} className="mr-2" /> Export
           </button>
+          {hasStaffRole(user, 'account_manager', 'head_recruitment', 'head_admission') && (
+            <button
+              className="inline-flex items-center text-xs font-semibold h-10 px-4 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 transition-all hover:text-[#042C53]"
+              onClick={() => setShowLinkDialog(true)}
+            >
+              <QrCode size={14} className="mr-2" /> My Student Link
+            </button>
+          )}
           {hasStaffRole(user) && (
             <button
               className="flex items-center gap-2 text-xs font-bold h-10 px-5 rounded-lg bg-[#042C53] hover:bg-[#0C447C] text-white shadow-lg shadow-[#042C53]/10 transition-all active:scale-95"
@@ -1612,6 +1625,8 @@ const StudentsPage = () => {
       )}
 
       {/* Student Registration Modal */}
+      <StudentLinkDialog open={showLinkDialog} onOpenChange={setShowLinkDialog} />
+
       <StudentRegistrationModal
         open={showAddModal}
         onOpenChange={handleCloseModal}

@@ -148,6 +148,7 @@ app.use('/api/audit-logs', auditRoutes);
 app.use('/api/search', searchRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/staff', staffRoutes);
+app.use('/api/student-links', require('./routes/studentLinkRoutes'));
 
 // Error handling middleware
 app.use((err, req, res, next) => {
@@ -395,6 +396,10 @@ const startServer = async () => {
       if (!columns.allowedUniversityIds) {
         await qi.addColumn('Users', 'allowedUniversityIds', { type: DataTypes.JSONB, allowNull: false, defaultValue: [] });
         console.log('✅ Added Users.allowedUniversityIds');
+      }
+      if (!columns.studentLinkCode) {
+        await qi.addColumn('Users', 'studentLinkCode', { type: DataTypes.STRING(32), allowNull: true });
+        console.log('✅ Added Users.studentLinkCode');
       }
       for (const name of ['firstLoginAt', 'lastLoginAt']) {
         if (!columns[name]) {

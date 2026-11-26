@@ -9,6 +9,7 @@ import { ThemeProvider } from "./context/ThemeContext";
 // Pages
 const LoginPage = lazy(() => import("./pages/LoginPage"));
 const RegisterPage = lazy(() => import("./pages/RegisterPage"));
+const StudentSelfRegisterPage = lazy(() => import("./pages/StudentSelfRegisterPage"));
 const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
 const AgentsPage = lazy(() => import("./pages/admin/AgentsPage"));
 const NewsPage = lazy(() => import("./pages/shared/NewsPage"));
@@ -60,6 +61,7 @@ function App() {
                 {/* Public Routes */}
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register/:token" element={<RegisterPage />} />
+                <Route path="/register/student/:code" element={<StudentSelfRegisterPage />} />
                 
                 {/* Admin Routes */}
                 <Route path="/admin" element={<DashboardLayout requiredRole="admin" />}>

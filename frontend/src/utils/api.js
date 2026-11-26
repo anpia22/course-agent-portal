@@ -267,6 +267,14 @@ export const newsAPI = {
   delete: (id) => api.delete(`/news/${id}`)
 };
 
+// Direct student registration through a staff member's link / QR code
+export const studentLinkAPI = {
+  getMine: () => api.get('/student-links/mine'),
+  regenerate: () => api.post('/student-links/mine/regenerate'),
+  getForm: (code) => api.get(`/student-links/${code}`),
+  register: (code, formData) => api.post(`/student-links/${code}/register`, formData, { headers: { 'Content-Type': 'multipart/form-data' } })
+};
+
 export const studentAPI = {
   getAll: (params = {}) => api.get('/students', { params }),
   getById: (id) => api.get(`/students/${id}`),

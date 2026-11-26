@@ -59,6 +59,8 @@ const User = sequelize.define('User', {
     type: DataTypes.ENUM('account_manager', 'head_recruitment', 'head_admission', 'accounts'),
     allowNull: true
   },
+  // For staff: the code in their permanent student registration link / QR code
+  studentLinkCode: { type: DataTypes.STRING(32), allowNull: true },
   // For agents: the Account Manager (staffRole account_manager) who owns this agent.
   accountManagerId: {
     type: DataTypes.UUID,

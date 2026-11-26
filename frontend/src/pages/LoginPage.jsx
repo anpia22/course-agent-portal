@@ -1,6 +1,6 @@
 import React, { useState, useCallback, useMemo } from 'react';
 import { useNavigate, Navigate } from 'react-router-dom';
-import { Eye, EyeOff, User, Lock, Shield, UserCheck, AlertCircle, Copy, Check } from 'lucide-react';
+import { Eye, EyeOff, User, Lock, Shield, UserCheck, AlertCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
@@ -9,14 +9,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../co
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { Checkbox } from '../components/ui/checkbox';
 import { toast } from 'sonner';
-
-const TEST_CREDENTIALS = [
-  { role: 'Admin / Head of Admission', email: 'admin@qstudy.com', password: 'Admin@Qstudy2026x' },
-  { role: 'Agent', email: 'agent@qstudy.com', password: 'Agent@Qstudy2026' },
-  { role: 'Account Manager', email: 'acc.manager@qstudy.com', password: 'Admin@Qstudy2026' },
-  { role: 'Accounts/Finance', email: 'accounts@qstudy.com', password: 'Accounts@Qstudy2026' },
-  { role: 'Head Recruiter', email: 'recruiter@qstudy.com', password: 'Admin@Qstudy2026' }
-];
 
 const LoginPage = () => {
   const { login, isAuthenticated, user } = useAuth();
@@ -29,7 +21,6 @@ const LoginPage = () => {
     password: ''
   });
   const [errors, setErrors] = useState({});
-  const [copiedValue, setCopiedValue] = useState(null);
 
   const validateForm = () => {
     const newErrors = {};
@@ -91,16 +82,6 @@ const LoginPage = () => {
       setErrors(prev => ({ ...prev, [name]: '' }));
     }
   }, [errors]);
-
-  const handleCopy = async (value) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopiedValue(value);
-      setTimeout(() => setCopiedValue(null), 1500);
-    } catch (error) {
-      toast.error('Could not copy to clipboard');
-    }
-  };
 
   if (isAuthenticated) {
     const redirectPath = user?.role === 'admin' ? '/admin/dashboard' : '/agent/dashboard';
@@ -208,35 +189,6 @@ const LoginPage = () => {
               </button>
             </div>
           </form>
-
-          {/* Test Credentials */}
-          <div className="mt-8 p-4 border border-input rounded-lg">
-            <h3 className="text-sm font-medium mb-3 text-center">Test Credentials</h3>
-            <div className="grid grid-cols-1 gap-4">
-              {TEST_CREDENTIALS.map(({ role, email, password }) => (
-                <div key={role}>
-                  <span className="text-sm font-medium">{role}:</span>
-                  {[email, password].map((value) => (
-                    <div key={value} className="flex items-center justify-between gap-2">
-                      <p className="text-sm text-muted-foreground">{value}</p>
-                      <button
-                        type="button"
-                        onClick={() => handleCopy(value)}
-                        className="text-muted-foreground hover:text-foreground focus:outline-none"
-                        aria-label={`Copy ${value}`}
-                      >
-                        {copiedValue === value ? (
-                          <Check className="w-4 h-4 text-green-500" />
-                        ) : (
-                          <Copy className="w-4 h-4" />
-                        )}
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
     </div>

@@ -1,6 +1,8 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Copy, Check, Link2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { QRCodeCanvas } from 'qrcode.react';
+import ShareLinkOptions from '../common/ShareLinkOptions';
 import { useAuth } from '../../context/AuthContext';
 import { onboardingAPI, agentAPI, formatApiError } from '../../utils/api';
 import { Button } from '../ui/button';
@@ -42,6 +44,7 @@ const InviteAgentDialog = ({ open, onOpenChange }) => {
   const [created, setCreated] = useState(null);
   const [copied, setCopied] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const qrRef = useRef(null);
 
   const loadInvites = useCallback(async () => {
     try {
@@ -130,11 +133,18 @@ const InviteAgentDialog = ({ open, onOpenChange }) => {
               Expires {new Date(created.expiresAt).toLocaleDateString()}. Agents registering via this link are automatically assigned to {canPickManager ? 'the selected Account Manager' : 'your Account Manager workspace'}.
             </p>
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 flex items-center gap-4">
-              <img
-                src={`https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent(created.link)}`}
-                alt="Registration QR Code"
-                className="w-24 h-24 rounded-lg border border-slate-200 bg-white p-1 shrink-0"
-              />
+              {/* Drawn in the browser: the link is private and must not be sent to an outside service.
+                  Drawn at 640px so the download is sharp, shown smaller */}
+              <div ref={qrRef} className="shrink-0">
+                <QRCodeCanvas
+                  value={created.link}
+                  size={640}
+                  marginSize={2}
+                  title="Registration QR Code"
+                  style={{ width: 96, height: 96 }}
+                  className="rounded-lg border border-slate-200 bg-white"
+                />
+              </div>
               <div className="space-y-1 text-xs text-slate-600">
                 <p className="font-bold text-slate-900">Mobile QR Code & 3-Step Registration Guide</p>
                 <p>1. Scan QR or open link to create login & enter Agency Name + PIC details.</p>
@@ -142,6 +152,14 @@ const InviteAgentDialog = ({ open, onOpenChange }) => {
                 <p>3. Upload any 1 verification document (SSM / Company Profile / Passport).</p>
               </div>
             </div>
+            <ShareLinkOptions
+              link={created.link}
+              qrRef={qrRef}
+              subject="Join the QStudy Agent Portal"
+              text="Register as a QStudy agent with your personal link:"
+              fileName="agent-registration-qr.png"
+            />
+            <p className="text-xs text-amber-700">This link works for one agent only. Send it to that person, not to a group.</p>
             <Button type="button" variant="outline" size="sm" onClick={() => { setCreated(null); setForm(EMPTY_FORM); }}>
               Create another
             </Button>

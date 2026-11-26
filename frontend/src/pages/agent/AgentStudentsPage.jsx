@@ -6,8 +6,9 @@ import {
   X, MessageSquare, LayoutGrid, List, Filter,
   ArrowRight, User, MapPin, Upload, ArrowUpRight,
   Eye,
-  MessageCircle, Clock, XCircle, Shield, Briefcase
+  MessageCircle, Clock, XCircle, Shield, Briefcase, QrCode
 } from 'lucide-react';
+import StudentLinkDialog from '../../components/modals/StudentLinkDialog';
 import ApplicationModal from '../../components/modals/ApplicationModal';
 import { useData } from '../../context/DataContext';
 import { useAuth } from '../../context/AuthContext';
@@ -63,6 +64,7 @@ const AgentStudentsPage = () => {
 
   const [showAddModal, setShowAddModal] = useState(paramAction === 'register' || Boolean(paramUni || paramCourse));
   const [applyModalOpen, setApplyModalOpen] = useState(false);
+  const [showLinkDialog, setShowLinkDialog] = useState(false);
 
   const handleCloseModal = (open) => {
     setShowAddModal(open);
@@ -328,6 +330,15 @@ const AgentStudentsPage = () => {
             onClick={() => toast.info('Exporting student list...')}
           >
             <Download size={14} className="mr-2" /> Export
+          </Button>
+          <Button
+            variant="outline"
+            className="h-10 text-xs font-bold border-gray-200"
+            onClick={() => setShowLinkDialog(true)}
+            disabled={!user?.isActivated}
+            title={user?.isActivated ? undefined : 'Available once your contract is signed and your E-Certificate is issued'}
+          >
+            <QrCode size={14} className="mr-2" /> Invite Student
           </Button>
           <Button
             className="h-10 text-xs font-bold bg-[#042C53] hover:bg-[#0C447C] text-white shadow-lg shadow-[#042C53]/10"
@@ -698,6 +709,8 @@ const AgentStudentsPage = () => {
           )}
         </div>
       )}
+
+      <StudentLinkDialog open={showLinkDialog} onOpenChange={setShowLinkDialog} />
 
       {/* Registration Modal */}
       <StudentRegistrationModal

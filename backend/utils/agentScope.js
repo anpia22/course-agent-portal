@@ -1,7 +1,8 @@
 const { Op } = require('sequelize');
 const User = require('../models/User');
 
-// An Account Manager only works with the agents assigned to them (User.accountManagerId).
+// An Account Manager only works with the agents assigned to them (User.accountManagerId),
+// plus their own direct students (filed under their own id).
 // These helpers add that limit on top of the existing agent-ownership checks.
 // Every other staff role and super admin is unaffected (no extra limit).
 
@@ -14,7 +15,7 @@ const getScopedAgentIds = async (user) => {
     where: { role: 'agent', accountManagerId: user.id },
     attributes: ['id']
   });
-  return agents.map(a => a.id);
+  return [...agents.map(a => a.id), user.id];
 };
 
 // Limits a where clause to the Account Manager's agents. `column` is the agent id column
@@ -38,6 +39,7 @@ const scopeWhereToAgents = async (where, user, column = 'agentId') => {
 const canAccessAgent = async (user, agentId) => {
   if (!isAccountManager(user)) return true;
   if (!agentId) return false;
+  if (String(agentId) === String(user.id)) return true;
   const owned = await User.count({ where: { id: agentId, role: 'agent', accountManagerId: user.id } });
   return owned > 0;
 };
