@@ -112,7 +112,8 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
   const [expandedStudentIds, setExpandedStudentIds] = useState({});
   const [studentTreeSearch, setStudentTreeSearch] = useState('');
 
-  // Ensure agents and students are loaded when menus are expanded
+  // Ensure agents and students are loaded when menus are expanded. Runs only when a menu is opened:
+  // watching the lists themselves refetched forever whenever one came back empty.
   useEffect(() => {
     if (isAdmin() && (agentsMenuOpen || studentsMenuOpen)) {
       if (!agents || agents.length === 0) {
@@ -126,7 +127,8 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
         fetchStudents?.();
       }
     }
-  }, [isAdmin, agentsMenuOpen, studentsMenuOpen, agents, students, fetchAgents, fetchStudents]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [agentsMenuOpen, studentsMenuOpen]);
 
   // Helper to get all applications belonging to a student (from embedded student.applications or DataContext.applications)
   const getStudentApplicationsList = useCallback(

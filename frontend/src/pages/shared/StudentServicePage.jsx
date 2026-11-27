@@ -82,7 +82,7 @@ const Detail = ({ row, tab }) => {
 // Choose which student to add
 const StudentPicker = ({ open, onOpenChange, onPick }) => {
   const [search, setSearch] = useState('');
-  const debounced = useDebouncedValue(search, 300);
+  const [debounced] = useDebouncedValue(search, 300);
   const [results, setResults] = useState([]);
 
   useEffect(() => {

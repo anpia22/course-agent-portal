@@ -9,6 +9,10 @@ Last checked: 25 Nov 2026.
 
 ---
 
+## Testing
+
+27 Nov 2026: 24 browser tests (Playwright, Chrome) of the features built on 25 to 27 Nov passed on a separate test database (`agent_portal_e2e`), with a fake mail server. Lines below that say "not yet tested" are covered by this run, except for: a real email inbox, scanning a QR code with a real phone, and a deployed server. Older flows (agent approval, contracts, visa stages, invoices, payoffs) were **not** tested end to end.
+
 ## Implemented
 
 - [x] **Agent invite link and QR code**: single-use, personal to each agent, auto-assigns the Account Manager

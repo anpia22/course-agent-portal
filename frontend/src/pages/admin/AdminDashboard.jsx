@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import PipelineSummary from '../../components/application/PipelineSummary';
 import { getFunnelLabel } from '../../utils/studentProgress';
-import { getRoleLabel } from '../../utils/staffRoles';
+import { getRoleLabel, hasStaffRole } from '../../utils/staffRoles';
 import { ONBOARDING_STATUS } from '../../utils/onboarding';
 import { cn } from '../../lib/utils';
 import {
@@ -53,11 +53,13 @@ const AdminDashboard = () => {
   // Agents, students, applications, invoices and payoffs are already loaded once by DataProvider
   // on login, so only the verification queue (not part of that load) is fetched, once.
   const queueRequested = useRef(false);
+  // The server gives the queue only to these roles
+  const seesQueue = hasStaffRole(user, 'account_manager', 'head_recruitment', 'head_admission');
   useEffect(() => {
-    if (!initialized || queueRequested.current) return;
+    if (!initialized || !seesQueue || queueRequested.current) return;
     queueRequested.current = true;
     fetchVerificationQueue?.();
-  }, [initialized, fetchVerificationQueue]);
+  }, [initialized, seesQueue, fetchVerificationQueue]);
 
   const [accountManagers, setAccountManagers] = useState([]);
   useEffect(() => {
