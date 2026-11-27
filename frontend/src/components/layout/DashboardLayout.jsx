@@ -39,7 +39,7 @@ const DashboardLayout = ({ requiredRole }) => {
 
   // The Student Service role has only these pages; the API refuses it everything else
   if (user?.staffRole === 'student_service'
-    && !/^\/admin\/(student-service|news|notifications|settings)(\/|$)/.test(location.pathname)) {
+    && !/^\/admin\/(student-service|knowledge|news|notifications|settings)(\/|$)/.test(location.pathname)) {
     return <Navigate to="/admin/student-service" replace />;
   }
 

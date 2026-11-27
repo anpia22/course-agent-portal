@@ -23,7 +23,8 @@ import {
   UsersRound,
   PlaneLanding,
   BarChart3,
-  MailPlus
+  MailPlus,
+  Library
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
@@ -79,6 +80,7 @@ export const MobileBottomNav = () => {
     { to: '/agent/commission', label: 'Commission Rates', icon: Percent, desc: 'Institutional reward tiers' },
     { to: '/agent/payoffs', label: 'Payoffs & Payouts', icon: CreditCard, desc: 'Disbursements & bank receipts' },
     { to: '/agent/news', label: 'News & Bulletins', icon: Newspaper, desc: 'Policy updates & circulars' },
+    { to: '/agent/knowledge', label: 'Knowledge Center', icon: Library, desc: 'Guides & how-to videos' },
     { to: '/agent/support', label: 'Support Centre', icon: LifeBuoy, desc: 'FAQs & ticket helpdesk' },
     { to: '/agent/settings', label: 'Profile & Settings', icon: Settings, desc: 'Agency, password & certificates' },
   ];
@@ -89,6 +91,7 @@ export const MobileBottomNav = () => {
     { to: '/admin/commission', label: 'Commission Structure', icon: Percent, desc: 'Institutional tiers' },
     { to: '/admin/payoffs', label: 'Payoffs & Settlements', icon: CreditCard, desc: 'Finance disbursements' },
     { to: '/admin/news', label: 'News & Bulletins', icon: Newspaper, desc: 'Publish agent circulars' },
+    { to: '/admin/knowledge', label: 'Knowledge Center', icon: Library, desc: 'Guides & how-to videos' },
     { to: '/admin/chat', label: 'Live Chat', icon: MessageCircle, desc: 'Agent communication desk' },
     { to: '/admin/support', label: 'Support Tickets', icon: LifeBuoy, desc: 'Ticket inquiries & SLAs' },
     ...(user?.role === 'admin' && !user.staffRole ? [{ to: '/admin/team', label: 'Team Governance', icon: UsersRound, desc: 'Staff roles & portfolios' }] : []),
@@ -113,7 +116,7 @@ export const MobileBottomNav = () => {
   const moreLinks = isAgent
     ? agentMoreLinks
     : isStudentService
-      ? adminMoreLinks.filter((l) => ['/admin/news', '/admin/settings'].includes(l.to))
+      ? adminMoreLinks.filter((l) => ['/admin/knowledge', '/admin/news', '/admin/settings'].includes(l.to))
       : adminMoreLinks;
 
   const isTabActive = (tab) => {

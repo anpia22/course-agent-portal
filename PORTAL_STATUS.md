@@ -74,7 +74,8 @@ First version built 26 Nov 2026 (Student Service page for the team, super admin 
 
 ### 6. Other
 - [ ] Chatbot with auto-reply (no chatbot found in this project; confirm with Ankush where the existing one is)
-- [ ] Knowledge Center: 3 or 4 role guides and 1 or 2 process videos (suggested by Ankush)
+- [x] Knowledge Center page with a guide for each role, and video links the Super Admin can add (suggested by Ankush)
+- [ ] Record 1 or 2 process videos and add their links on the Knowledge Center page
 - [ ] Delete the temporary files committed under `frontend/%TEMP%/`
 
 ## Outside the agent portal

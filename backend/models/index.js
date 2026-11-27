@@ -21,6 +21,7 @@ const ChatMessage = require('./ChatMessage');
 const StudentServiceRecord = require('./StudentServiceRecord');
 const EmailTemplate = require('./EmailTemplate');
 const StudentEmail = require('./StudentEmail');
+const KnowledgeVideo = require('./KnowledgeVideo');
 const { installAuditHooks } = require('../utils/audit');
 
 // User <-> Student
@@ -135,6 +136,7 @@ module.exports = {
   StudentServiceRecord,
   EmailTemplate,
   StudentEmail,
+  KnowledgeVideo,
   User,
   NewsItem,
   Student,

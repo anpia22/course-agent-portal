@@ -22,6 +22,7 @@ import {
   PlaneLanding,
   BarChart3,
   MailPlus,
+  Library,
   User,
   Search,
   ExternalLink
@@ -409,6 +410,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
       title: 'Help', links: [
         ...(user?.role === 'admin' && !user.staffRole ? [{ to: '/admin/team', icon: UsersRound, label: 'Team' }] : []),
         { to: '/admin/roles-guide', icon: ShieldCheck, label: 'Roles and Responsibilities' },
+        { to: '/admin/knowledge', icon: Library, label: 'Knowledge Center' },
         { to: '/admin/chat', icon: MessageCircle, label: 'Live Chat' },
         { to: '/admin/support', icon: LifeBuoy, label: 'Support' },
         { to: '/admin/settings', icon: Settings, label: 'Settings' },
@@ -447,6 +449,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
     },
     {
       title: 'Help', links: [
+        { to: '/agent/knowledge', icon: Library, label: 'Knowledge Center' },
         { to: '/agent/chat', icon: MessageCircle, label: 'Live Chat' },
         { to: '/agent/support', icon: LifeBuoy, label: 'Support' },
         { to: '/agent/settings', icon: Settings, label: 'Settings' },
@@ -460,7 +463,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
       links: section.links
         .filter((link) => !link.staffRoles || hasStaffRole(user, ...link.staffRoles))
         .filter((link) => user?.staffRole !== 'student_service'
-          || ['/admin/student-service', '/admin/news', '/admin/settings'].includes(link.to)),
+          || ['/admin/student-service', '/admin/knowledge', '/admin/news', '/admin/settings'].includes(link.to)),
     }))
     .filter((section) => section.links.length > 0);
 

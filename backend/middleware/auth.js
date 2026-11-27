@@ -15,7 +15,7 @@ const studentServiceMayCall = (req) => {
   const path = String(req.originalUrl || '').split('?')[0].toLowerCase();
   const under = (prefix) => path === prefix || path.startsWith(`${prefix}/`);
   if (['/api/auth', '/api/notifications', '/api/student-services'].some(under)) return true;
-  return req.method === 'GET' && under('/api/news');
+  return req.method === 'GET' && (under('/api/news') || under('/api/knowledge'));
 };
 exports.studentServiceMayCall = studentServiceMayCall;
 

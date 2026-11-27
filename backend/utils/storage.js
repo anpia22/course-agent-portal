@@ -21,6 +21,9 @@ const MIME_TYPES = {
   '.png': 'image/png',
   '.gif': 'image/gif',
   '.webp': 'image/webp',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
+  '.mov': 'video/quicktime',
   '.txt': 'text/plain',
   '.csv': 'text/csv'
 };
@@ -47,6 +50,9 @@ const SIGNATURES = {
   '.jpeg': (d) => startsWith(d, [0xff, 0xd8, 0xff]),
   '.gif': (d) => startsWith(d, [0x47, 0x49, 0x46, 0x38]), // GIF8
   '.webp': (d) => startsWith(d, [0x52, 0x49, 0x46, 0x46]) && d.subarray(8, 12).toString('ascii') === 'WEBP', // RIFF....WEBP
+  '.mp4': (d) => d.subarray(4, 8).toString('ascii') === 'ftyp',
+  '.mov': (d) => ['ftyp', 'moov', 'mdat', 'wide'].includes(d.subarray(4, 8).toString('ascii')),
+  '.webm': (d) => startsWith(d, [0x1a, 0x45, 0xdf, 0xa3]),
   '.docx': (d) => startsWith(d, [0x50, 0x4b, 0x03, 0x04]), // zip container
   '.doc': (d) => startsWith(d, [0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]), // OLE2
   '.txt': looksLikeText,

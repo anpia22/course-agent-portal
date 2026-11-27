@@ -283,6 +283,15 @@ export const studentServiceAPI = {
   downloadTicket: (studentId) => api.get(`/student-services/${studentId}/ticket`, { responseType: 'blob' })
 };
 
+export const knowledgeAPI = {
+  getVideos: () => api.get('/knowledge/videos'),
+  addVideo: (data) => api.post('/knowledge/videos', data),
+  uploadVideo: (formData, onUploadProgress) => api.post('/knowledge/videos/upload', formData, { headers: { 'Content-Type': 'multipart/form-data' }, onUploadProgress }),
+  // Uploaded videos are stored as a path on the API server
+  fileUrl: (path) => `${BACKEND_URL}${path}`,
+  deleteVideo: (id) => api.delete(`/knowledge/videos/${id}`)
+};
+
 export const emailAPI = {
   getTemplates: () => api.get('/emails/templates'),
   createTemplate: (data) => api.post('/emails/templates', data),

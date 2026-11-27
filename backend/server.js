@@ -119,6 +119,12 @@ app.use('/uploads/news-media', (req, res, next) => {
   next();
 }, express.static(require('path').join(__dirname, 'uploads', 'news-media')));
 
+// Publicly served Knowledge Center videos (only this subfolder of uploads is exposed)
+app.use('/uploads/knowledge-videos', (req, res, next) => {
+  res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+  next();
+}, express.static(require('path').join(__dirname, 'uploads', 'knowledge-videos')));
+
 // Health check routes (before /api prefix)
 app.get('/api', (req, res) => {
   res.json({ status: 'healthy' });
@@ -152,6 +158,7 @@ app.use('/api/student-links', require('./routes/studentLinkRoutes'));
 app.use('/api/student-services', require('./routes/studentServiceRoutes'));
 app.use('/api/reports', require('./routes/reportRoutes'));
 app.use('/api/emails', require('./routes/emailRoutes'));
+app.use('/api/knowledge', require('./routes/knowledgeRoutes'));
 
 // Error handling middleware
 app.use((err, req, res, next) => {
@@ -403,6 +410,11 @@ const startServer = async () => {
       if (!columns.allowedUniversityIds) {
         await qi.addColumn('Users', 'allowedUniversityIds', { type: DataTypes.JSONB, allowNull: false, defaultValue: [] });
         console.log('✅ Added Users.allowedUniversityIds');
+      }
+      const videoColumns = await qi.describeTable('KnowledgeVideos');
+      if (!videoColumns.section) {
+        await qi.addColumn('KnowledgeVideos', 'section', { type: DataTypes.STRING(120), allowNull: true });
+        console.log('✅ Added KnowledgeVideos.section');
       }
       if (!columns.studentLinkCode) {
         await qi.addColumn('Users', 'studentLinkCode', { type: DataTypes.STRING(32), allowNull: true });
