@@ -21,6 +21,7 @@ import {
   ShieldCheck,
   PlaneLanding,
   BarChart3,
+  MailPlus,
   User,
   Search,
   ExternalLink
@@ -381,6 +382,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
         { to: '/admin/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
         { to: '/admin/news', icon: Newspaper, label: 'News & Updates' },
         { to: '/admin/reports', icon: BarChart3, label: 'Reports', staffRoles: ['account_manager', 'head_admission'] },
+        { to: '/admin/email-templates', icon: MailPlus, label: 'Email Templates', staffRoles: ['head_admission'] },
       ]
     },
     {

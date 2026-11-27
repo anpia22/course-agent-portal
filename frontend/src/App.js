@@ -44,6 +44,7 @@ const AgentApplicationsPage = lazy(() => import("./pages/agent/AgentApplications
 const SettingsPage = lazy(() => import("./pages/shared/SettingsPage"));
 const StudentServicePage = lazy(() => import("./pages/shared/StudentServicePage"));
 const ReportsPage = lazy(() => import("./pages/admin/ReportsPage"));
+const EmailTemplatesPage = lazy(() => import("./pages/admin/EmailTemplatesPage"));
 const NotificationsPage = lazy(() => import("./pages/shared/NotificationsPage"));
 const CommissionsPage = lazy(() => import("./pages/shared/CommissionsPage"));
 
@@ -70,6 +71,7 @@ function App() {
                   <Route index element={<Navigate to="/admin/dashboard" replace />} />
                   <Route path="dashboard" element={<AdminDashboard />} />
                   <Route path="reports" element={<ReportsPage />} />
+                  <Route path="email-templates" element={<EmailTemplatesPage />} />
                   <Route path="student-service" element={<StudentServicePage />} />
                   <Route path="agents" element={<AgentsPage />} />
                   <Route path="agents/:agentId" element={<AgentDetailPage />} />

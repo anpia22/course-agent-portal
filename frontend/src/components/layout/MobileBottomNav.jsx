@@ -22,7 +22,8 @@ import {
   ScrollText,
   UsersRound,
   PlaneLanding,
-  BarChart3
+  BarChart3,
+  MailPlus
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
@@ -98,6 +99,10 @@ export const MobileBottomNav = () => {
 
   if (hasStaffRole(user, 'account_manager', 'head_admission')) {
     adminMoreLinks.unshift({ to: '/admin/reports', label: 'Reports', icon: BarChart3, desc: 'Students & applications totals' });
+  }
+
+  if (hasStaffRole(user, 'head_admission')) {
+    adminMoreLinks.unshift({ to: '/admin/email-templates', label: 'Email Templates', icon: MailPlus, desc: 'Ready-made student emails' });
   }
 
   // The super admin also reaches student service from here

@@ -15,6 +15,7 @@ import { toast } from 'sonner';
 import StudentRegistrationModal from '../../components/modals/StudentRegistrationModal';
 import StudentLinkDialog from '../../components/modals/StudentLinkDialog';
 import WhatsAppButton from '../../components/common/WhatsAppButton';
+import EmailStudentButton from '../../components/common/EmailStudentButton';
 import { AgencyLogo } from '../../components/common/AgencyLogo';
 import DocumentReviewDialog from '../../components/modals/DocumentReviewDialog';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../../components/ui/dialog';
@@ -1230,11 +1231,17 @@ const StudentsPage = () => {
               </div>
             </div>
 
-            <WhatsAppButton
-              phone={getStudentValue(selectedStudent, 'phone', 'Phone Number')}
-              studentName={getStudentName(selectedStudent)}
-              className="mb-4"
-            />
+            <div className="flex gap-2 mb-4">
+              <WhatsAppButton
+                phone={getStudentValue(selectedStudent, 'phone', 'Phone Number')}
+                studentName={getStudentName(selectedStudent)}
+              />
+              <EmailStudentButton
+                student={selectedStudent}
+                studentName={getStudentName(selectedStudent)}
+                email={getStudentValue(selectedStudent, 'email', 'Email Address')}
+              />
+            </div>
 
             {/* Student Verification Summary Box */}
             <div className="p-4 bg-[#F9FAFB] border border-[#E5E7EB] rounded-xl mb-6 flex items-center justify-between">

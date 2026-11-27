@@ -25,6 +25,7 @@ import {
 import StudentRejectionModal from '../../components/modals/StudentRejectionModal';
 import DocumentReviewDialog from '../../components/modals/DocumentReviewDialog';
 import WhatsAppButton from '../../components/common/WhatsAppButton';
+import EmailStudentButton from '../../components/common/EmailStudentButton';
 
 const StudentDetailsPage = () => {
   const { studentId: id } = useParams();
@@ -623,6 +624,14 @@ const StudentDetailsPage = () => {
             <WhatsAppButton
               phone={getStudentFieldValue('phone', 'phone')}
               studentName={getStudentFieldValue('name', 'name')}
+              className="h-10 px-4"
+            />
+          )}
+          {isAdmin() && (
+            <EmailStudentButton
+              student={student}
+              studentName={getStudentFieldValue('name', 'name')}
+              email={getStudentFieldValue('email', 'email')}
               className="h-10 px-4"
             />
           )}

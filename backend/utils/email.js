@@ -42,8 +42,8 @@ const getSmtpTransporter = () => {
 
 const hasSmtpFallback = () => Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
 
-const sendViaSmtp = async (to, subject, htmlContent) => {
-  const info = await getSmtpTransporter().sendMail({ from: getSender(), to, subject, html: htmlContent });
+const sendViaSmtp = async (to, subject, htmlContent, { replyTo } = {}) => {
+  const info = await getSmtpTransporter().sendMail({ from: getSender(), to, subject, html: htmlContent, replyTo });
   return { success: true, provider: 'smtp', messageId: info.messageId };
 };
 
@@ -67,7 +67,9 @@ const isBrevoRelayEnabled = async () => {
 };
 
 // Sends one email. Throws when the provider rejects it, so callers decide whether that matters.
-const sendEmail = async (to, subject, htmlContent) => {
+// options.replyTo: where replies should go instead of the sender address
+const sendEmail = async (to, subject, htmlContent, options = {}) => {
+  const { replyTo } = options;
   const provider = getProvider();
 
   if (!provider) {
@@ -90,7 +92,7 @@ const sendEmail = async (to, subject, htmlContent) => {
           'Content-Type': 'application/json',
           Accept: 'application/json'
         },
-        body: JSON.stringify({ sender: parseSender(), to: [{ email: to }], subject, htmlContent })
+        body: JSON.stringify({ sender: parseSender(), to: [{ email: to }], subject, htmlContent, ...(replyTo ? { replyTo: { email: replyTo } } : {}) })
       });
       if (!response.ok) {
         throw new Error(`Brevo rejected the email (${response.status}): ${await response.text()}`);
@@ -99,7 +101,7 @@ const sendEmail = async (to, subject, htmlContent) => {
     } catch (brevoErr) {
       if (hasSmtpFallback()) {
         console.warn(`⚠️  ${brevoErr.message} — falling back to SMTP (${process.env.SMTP_HOST})`);
-        return sendViaSmtp(to, subject, htmlContent);
+        return sendViaSmtp(to, subject, htmlContent, options);
       }
       throw brevoErr;
     }
@@ -112,7 +114,7 @@ const sendEmail = async (to, subject, htmlContent) => {
         Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({ from: getSender(), to: [to], subject, html: htmlContent })
+      body: JSON.stringify({ from: getSender(), to: [to], subject, html: htmlContent, ...(replyTo ? { reply_to: replyTo } : {}) })
     });
     if (!response.ok) {
       throw new Error(`Resend rejected the email (${response.status}): ${await response.text()}`);
@@ -120,7 +122,7 @@ const sendEmail = async (to, subject, htmlContent) => {
     return { success: true, provider };
   }
 
-  return sendViaSmtp(to, subject, htmlContent);
+  return sendViaSmtp(to, subject, htmlContent, options);
 };
 
 const escapeHtml = (value) => String(value ?? '')
@@ -193,4 +195,4 @@ const templates = {
   })
 };
 
-module.exports = { sendEmail, templates, isEmailConfigured, getEmailProviderName };
+module.exports = { sendEmail, templates, escapeHtml, isEmailConfigured, getEmailProviderName };

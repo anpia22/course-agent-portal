@@ -19,6 +19,8 @@ const AuditLog = require('./AuditLog');
 const UniversityUpdate = require('./UniversityUpdate');
 const ChatMessage = require('./ChatMessage');
 const StudentServiceRecord = require('./StudentServiceRecord');
+const EmailTemplate = require('./EmailTemplate');
+const StudentEmail = require('./StudentEmail');
 const { installAuditHooks } = require('../utils/audit');
 
 // User <-> Student
@@ -117,6 +119,10 @@ ChatMessage.belongsTo(User, { foreignKey: 'senderId', as: 'sender', onDelete: 'C
 Student.hasOne(StudentServiceRecord, { foreignKey: 'studentId', as: 'serviceRecord', onDelete: 'CASCADE' });
 StudentServiceRecord.belongsTo(Student, { foreignKey: 'studentId', as: 'student' });
 
+// Emails sent to a student from the portal
+Student.hasMany(StudentEmail, { foreignKey: 'studentId', as: 'emails', onDelete: 'CASCADE' });
+StudentEmail.belongsTo(Student, { foreignKey: 'studentId', as: 'student' });
+
 // Every create / update / delete of any record is written to the audit log, with who did it
 installAuditHooks(sequelize, AuditLog);
 
@@ -127,6 +133,8 @@ module.exports = {
   UniversityUpdate,
   ChatMessage,
   StudentServiceRecord,
+  EmailTemplate,
+  StudentEmail,
   User,
   NewsItem,
   Student,

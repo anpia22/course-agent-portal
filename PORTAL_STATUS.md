@@ -24,7 +24,7 @@ Last checked: 25 Nov 2026.
 |---|---|---|
 | Student service | First version of the module (not yet tested in the running app) | Testing, Nixon's team's feedback, room tracking if wanted |
 | WhatsApp | Agents and staff can message a student; chat links between agents and QStudy | Testing |
-| Email | Invites, password reset, notifications | Company inbox and editable email templates |
+| Email | Invites, password reset, notifications, editable templates, staff emails to students | Company inbox; automatic reminders |
 | Reporting | Dashboard charts, per-agent report page, Reports page with CSV export | Matching the reports Q-Study uses in Meritto |
 | Direct students | Staff add by hand, or students register through a staff link (not yet tested in the running app) | Event registration |
 
@@ -67,7 +67,8 @@ First version built 26 Nov 2026 (Student Service page for the team, super admin 
 - [ ] Compare the Reports page with the reports Q-Study uses in Meritto
 - [ ] SMS
 - [ ] Reminders
-- [ ] Email system and templates
+- [x] Email templates and sending to a student from the portal, with a record of what was sent (not yet tested with a real email)
+- [ ] Receiving: the company inbox inside the portal
 - [ ] Company email linked to the portal
 - [x] WhatsApp button for staff to message students (student panel and student details page; not yet tested in the running app)
 

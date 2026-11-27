@@ -283,6 +283,15 @@ export const studentServiceAPI = {
   downloadTicket: (studentId) => api.get(`/student-services/${studentId}/ticket`, { responseType: 'blob' })
 };
 
+export const emailAPI = {
+  getTemplates: () => api.get('/emails/templates'),
+  createTemplate: (data) => api.post('/emails/templates', data),
+  updateTemplate: (id, data) => api.put(`/emails/templates/${id}`, data),
+  deleteTemplate: (id) => api.delete(`/emails/templates/${id}`),
+  getHistory: (studentId) => api.get(`/emails/students/${studentId}`),
+  send: (studentId, data) => api.post(`/emails/students/${studentId}`, data)
+};
+
 export const reportAPI = {
   get: (params = {}) => api.get('/reports', { params })
 };

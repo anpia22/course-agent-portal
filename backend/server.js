@@ -151,6 +151,7 @@ app.use('/api/staff', staffRoutes);
 app.use('/api/student-links', require('./routes/studentLinkRoutes'));
 app.use('/api/student-services', require('./routes/studentServiceRoutes'));
 app.use('/api/reports', require('./routes/reportRoutes'));
+app.use('/api/emails', require('./routes/emailRoutes'));
 
 // Error handling middleware
 app.use((err, req, res, next) => {
@@ -440,6 +441,13 @@ const startServer = async () => {
       }
     }
     console.log('✅ PostgreSQL schema synchronized successfully');
+
+    try {
+      const added = await require('./utils/defaultEmailTemplates').seedEmailTemplates(require('./models').EmailTemplate);
+      if (added) console.log(`✅ Added ${added} starter email templates`);
+    } catch (error) {
+      console.error('⚠️  Could not add the starter email templates:', error.message);
+    }
 
     // Payments recorded the old way (on one payoff) become university payments
     try {
