@@ -20,6 +20,7 @@ import {
   ScrollText,
   ShieldCheck,
   PlaneLanding,
+  BarChart3,
   User,
   Search,
   ExternalLink
@@ -379,6 +380,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
       title: null, links: [
         { to: '/admin/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
         { to: '/admin/news', icon: Newspaper, label: 'News & Updates' },
+        { to: '/admin/reports', icon: BarChart3, label: 'Reports', staffRoles: ['account_manager', 'head_admission'] },
       ]
     },
     {

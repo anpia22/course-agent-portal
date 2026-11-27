@@ -21,7 +21,8 @@ import {
   Award,
   ScrollText,
   UsersRound,
-  PlaneLanding
+  PlaneLanding,
+  BarChart3
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
@@ -94,6 +95,10 @@ export const MobileBottomNav = () => {
     ...(user?.role === 'admin' && (!user.staffRole || user.staffRole === 'super_admin') ? [{ to: '/admin/audit-log', label: 'Audit Logs', icon: ScrollText, desc: 'Immutable security log' }] : []),
     { to: '/admin/settings', label: 'System Settings', icon: Settings, desc: 'Preferences & governance' },
   ];
+
+  if (hasStaffRole(user, 'account_manager', 'head_admission')) {
+    adminMoreLinks.unshift({ to: '/admin/reports', label: 'Reports', icon: BarChart3, desc: 'Students & applications totals' });
+  }
 
   // The super admin also reaches student service from here
   if (user?.role === 'admin' && !user.staffRole) {

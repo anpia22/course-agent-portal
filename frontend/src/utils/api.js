@@ -283,6 +283,10 @@ export const studentServiceAPI = {
   downloadTicket: (studentId) => api.get(`/student-services/${studentId}/ticket`, { responseType: 'blob' })
 };
 
+export const reportAPI = {
+  get: (params = {}) => api.get('/reports', { params })
+};
+
 export const studentAPI = {
   getAll: (params = {}) => api.get('/students', { params }),
   getById: (id) => api.get(`/students/${id}`),

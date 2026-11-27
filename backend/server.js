@@ -150,6 +150,7 @@ app.use('/api/chat', chatRoutes);
 app.use('/api/staff', staffRoutes);
 app.use('/api/student-links', require('./routes/studentLinkRoutes'));
 app.use('/api/student-services', require('./routes/studentServiceRoutes'));
+app.use('/api/reports', require('./routes/reportRoutes'));
 
 // Error handling middleware
 app.use((err, req, res, next) => {
