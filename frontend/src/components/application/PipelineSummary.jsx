@@ -36,16 +36,16 @@ const PipelineSummary = ({ applications = [], to }) => {
   const share = (count, of) => (of > 0 ? Math.round((count / of) * 100) : 0);
 
   return (
-    <Card className="border-[#E5E7EB] shadow-none bg-white" data-testid="pipeline-summary">
-      <CardHeader className="px-4 sm:px-6 pt-4 sm:pt-6 pb-3 sm:pb-4 flex flex-row items-start justify-between space-y-0 gap-3 sm:gap-4">
+    <Card className="border-[#E5E7EB] shadow-none bg-white overflow-hidden" data-testid="pipeline-summary">
+      <CardHeader className="px-4 sm:px-6 pt-4 sm:pt-6 pb-3 sm:pb-4 mb-4 sm:mb-6 bg-[#042C53] flex flex-row items-start justify-between space-y-0 gap-3 sm:gap-4">
         <div className="min-w-0">
-          <CardTitle className="text-lg font-semibold font-['Outfit'] text-[#111827]">Visa progress</CardTitle>
-          <p className="text-sm text-[#6B7280] mt-1">
+          <CardTitle className="text-lg font-semibold font-['Outfit'] text-white">Visa progress</CardTitle>
+          <p className="text-sm text-blue-100 mt-1">
             {total} live application{total === 1 ? '' : 's'}
           </p>
         </div>
         {to && (
-          <Link to={to} className="text-xs sm:text-sm font-semibold text-[#042C53] hover:underline shrink-0 mt-1">
+          <Link to={to} className="text-xs sm:text-sm font-semibold text-white hover:underline shrink-0 mt-1">
             View<span className="hidden sm:inline"> applications</span>
           </Link>
         )}

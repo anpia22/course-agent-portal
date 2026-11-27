@@ -370,14 +370,12 @@ const AdminDashboard = () => {
   return (
     <div className="bg-[#FDFDFF] min-h-screen font-sans" data-testid="admin-dashboard">
       <div className="p-4 sm:p-6 lg:p-7">
-        <div className="mb-2">
-          <h1 className="text-xl sm:text-2xl font-semibold text-[#111827] font-['Outfit'] tracking-tight">Operations Overview</h1>
-          <p className="text-xs sm:text-sm font-medium text-slate-500 mt-1 leading-relaxed">
+        <div className="bg-[#042C53] rounded-xl px-4 sm:px-6 py-5 sm:py-6 mb-5 sm:mb-6">
+          <h1 className="text-xl sm:text-2xl font-semibold text-white font-['Outfit'] tracking-tight">Operations Overview</h1>
+          <p className="text-xs sm:text-sm font-medium text-blue-100 mt-1 leading-relaxed">
             {today.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · {roleLabel}{view.subtitle !== roleLabel ? ` · ${view.subtitle}` : ''}
           </p>
         </div>
-
-        <div className="h-[0.5px] bg-slate-200 my-4 sm:my-5" />
 
         {view.showVisa && (
           <div className="mb-6">
@@ -388,7 +386,7 @@ const AdminDashboard = () => {
         <TodayPanel tiles={view.tiles} actions={actions} events={events} />
 
         <div className="mb-2">
-          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">At a glance</span>
+          <span className="text-[10px] font-bold text-[#042C53] uppercase tracking-widest">At a glance</span>
         </div>
         <div className="stat-grid grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
           {view.glance.map(g => <KpiCard key={g.title} {...g} />)}
@@ -397,7 +395,7 @@ const AdminDashboard = () => {
         {/* ── At a Glance Breakdown: Agents by Country & Agents by Account Manager ── */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
           {/* Card 1: Agents by Country */}
-          <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm hover:border-slate-300 transition-all min-w-0">
+          <div className="bg-white border border-slate-200 border-t-4 border-t-[#042C53] rounded-xl p-4 sm:p-5 shadow-sm hover:border-slate-300 transition-all min-w-0">
             <div className="flex items-center justify-between gap-3 mb-4">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="w-9 h-9 rounded-lg bg-[#E6F1FB] flex items-center justify-center text-[#0C447C] shrink-0">
@@ -459,7 +457,7 @@ const AdminDashboard = () => {
           </div>
 
           {/* Card 2: Agents by Account Manager */}
-          <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm hover:border-slate-300 transition-all min-w-0">
+          <div className="bg-white border border-slate-200 border-t-4 border-t-[#042C53] rounded-xl p-4 sm:p-5 shadow-sm hover:border-slate-300 transition-all min-w-0">
             <div className="flex items-center justify-between gap-3 mb-4">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="w-9 h-9 rounded-lg bg-[#EEEDFE] flex items-center justify-center text-[#534AB7] shrink-0">
@@ -539,12 +537,12 @@ const AdminDashboard = () => {
         {/* News & Updates */}
         <div className="mt-8" data-testid="admin-dashboard-news-section">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">News and Updates</span>
+            <span className="text-[10px] font-bold text-[#042C53] uppercase tracking-widest">News and Updates</span>
             <Link to="/admin/news" className="text-xs font-semibold text-[#042C53] hover:underline inline-flex items-center gap-1">
               Manage news &amp; updates <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
-          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div className="bg-white border border-slate-200 border-t-4 border-t-[#042C53] rounded-xl overflow-hidden">
             {recentNews.length === 0 ? (
               <div className="p-8 text-center">
                 <Newspaper className="w-7 h-7 text-slate-300 mx-auto mb-2" />
@@ -594,13 +592,11 @@ const AdminDashboard = () => {
 /* ── Reusable KPI Card ── */
 const KpiCard = ({ title, value, subtitle, icon: Icon, color, bgColor, link, highlight }) => {
   const inner = (
-    <div className={`bg-white border rounded-xl p-5 transition-all duration-200 group ${
-      highlight
-        ? 'border-amber-300 shadow-sm shadow-amber-50 hover:shadow-md hover:shadow-amber-100'
-        : 'border-slate-200 hover:shadow-md hover:border-slate-300'
+    <div className={`bg-[#042C53] border-2 rounded-xl p-5 h-full transition-all duration-200 group hover:shadow-lg hover:bg-[#0C447C] ${
+      highlight ? 'border-amber-400' : 'border-transparent'
     }`}>
       <div className="flex items-center justify-between mb-3">
-        <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{title}</span>
+        <span className="text-[10px] font-bold text-blue-100 uppercase tracking-wider">{title}</span>
         <div
           className="w-8 h-8 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform"
           style={{ backgroundColor: bgColor }}
@@ -608,12 +604,12 @@ const KpiCard = ({ title, value, subtitle, icon: Icon, color, bgColor, link, hig
           <Icon className="w-4 h-4" style={{ color }} />
         </div>
       </div>
-      <div className="text-2xl font-bold text-slate-900 font-['Outfit']">{value}</div>
-      <div className="text-[11px] mt-1.5 font-medium text-slate-500">{subtitle}</div>
+      <div className="text-2xl font-bold text-white font-['Outfit']">{value}</div>
+      <div className="text-[11px] mt-1.5 font-medium text-blue-100">{subtitle}</div>
     </div>
   );
 
-  return link ? <Link to={link} className="block">{inner}</Link> : inner;
+  return link ? <Link to={link} className="block h-full">{inner}</Link> : inner;
 };
 
 export default AdminDashboard;

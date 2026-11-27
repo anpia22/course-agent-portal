@@ -226,11 +226,11 @@ const CoursesPage = () => {
   return (
     <div className="p-4 sm:p-6 lg:p-8 bg-[#F9FAFB] min-h-screen space-y-6" data-testid="admin-courses-page">
       {/* Page Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="page-banner flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-bold text-[#111827] font-['Outfit']">Programs</h1>
-            <Badge className="bg-[#042C53]/10 text-[#042C53] border-none font-semibold">
+            <Badge className="banner-chip bg-[#042C53]/10 text-[#042C53] border-none font-semibold">
               {totalCount} Total
             </Badge>
           </div>

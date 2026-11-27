@@ -176,7 +176,7 @@ const NewsPage = () => {
   return (
     <div className="p-4 sm:p-6 lg:p-8 min-h-screen bg-[#F9FAFB] font-['Inter']" data-testid="news-page">
       <div className="max-w-5xl mx-auto">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+      <div className="page-banner flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div>
           <h2 className="text-2xl font-bold text-[#111827] font-['Outfit']">News &amp; Updates</h2>
           <p className="text-sm text-gray-500 mt-0.5">

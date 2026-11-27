@@ -146,7 +146,7 @@ const AdminSupportPage = () => {
 
   return (
     <div className="space-y-5 sm:space-y-6 p-4 sm:p-6 lg:p-8 bg-[#F9FAFB] min-h-screen font-['Inter']">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="page-banner flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl sm:text-2xl font-semibold text-[#111827] font-['Outfit'] tracking-tight">Support Management</h1>
           <p className="text-sm text-[#6B7280] mt-0.5 font-medium">Respond to agent inquiries and manage help centre content.</p>

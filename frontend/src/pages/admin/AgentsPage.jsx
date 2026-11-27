@@ -448,7 +448,7 @@ const AgentsPage = () => {
   return (
     <div className="space-y-5 sm:space-y-6 p-4 sm:p-6 lg:p-8 bg-[#F9FAFB] min-h-screen font-['Inter']" data-testid="agents-page">
       {/* Top Row */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="page-banner flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-xl sm:text-2xl font-semibold text-[#111827] font-['Outfit'] tracking-tight">Agent Management</h1>
           <p className="text-sm text-[#6B7280] mt-0.5">

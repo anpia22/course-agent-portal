@@ -227,7 +227,7 @@ const AgentPayoffsPage = () => {
   return (
     <div className="p-4 sm:p-6 lg:p-8 bg-[#F9FAFB] min-h-screen space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="page-banner flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-[#111827] font-['Outfit'] tracking-tight">Payments</h1>
           <p className="text-sm text-[#6B7280] mt-0.5">See when you submitted your invoice, whether the university has paid, and when payment was released to you.</p>

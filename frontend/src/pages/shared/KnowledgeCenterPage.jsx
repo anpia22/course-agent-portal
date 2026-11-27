@@ -179,7 +179,7 @@ const KnowledgeCenterPage = () => {
 
   return (
     <div className="p-4 sm:p-6 lg:p-8 max-w-6xl space-y-5" data-testid="knowledge-center-page">
-      <div>
+      <div className="page-banner">
         <h1 className="text-2xl font-semibold text-[#111827] font-['Outfit'] tracking-tight">Knowledge Center</h1>
         <p className="text-sm text-[#6B7280] mt-1">How to use the portal, step by step.</p>
       </div>

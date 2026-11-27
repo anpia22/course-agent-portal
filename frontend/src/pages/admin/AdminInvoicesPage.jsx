@@ -263,7 +263,7 @@ const AdminInvoicesPage = () => {
   return (
     <div className="p-4 sm:p-6 lg:p-8 bg-[#F9FAFB] min-h-screen space-y-5" data-testid="admin-invoices-page">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="page-banner flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-[#111827] font-['Outfit']">Invoices</h1>
           <p className="text-sm text-[#6B7280] mt-0.5">Check agent commission claims and follow them until the agent is paid.</p>

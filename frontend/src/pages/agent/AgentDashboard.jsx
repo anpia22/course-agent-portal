@@ -303,7 +303,7 @@ const AgentDashboard = () => {
   return (
     <div className="space-y-5 sm:space-y-6 p-4 sm:p-6 lg:p-8 bg-[#F9FAFB] min-h-screen" data-testid="agent-dashboard">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div className="page-banner flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
           <AgencyLogo agent={user} size="lg" className="w-12 h-12 text-base rounded-xl sm:w-16 sm:h-16 sm:text-xl sm:rounded-2xl" />
           <div className="min-w-0">
@@ -328,8 +328,6 @@ const AgentDashboard = () => {
           </div>
         </div>
       </div>
-
-      <div className="w-full h-px bg-gray-200" />
 
       {/* Onboarding / Verification Notice (hidden once account is active) */}
       {!user?.isActivated && user?.contractStatus !== 'active' && <ComplianceStatus />}

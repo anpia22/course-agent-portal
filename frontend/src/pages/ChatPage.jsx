@@ -314,7 +314,7 @@ const ChatPage = () => {
   const isAgent = user && user.role === 'agent';
   return (
     <div className="p-4 sm:p-6 lg:p-8 bg-[#F9FAFB] min-h-screen space-y-5 sm:space-y-6">
-      <div>
+      <div className="page-banner">
         <h1 className="text-xl sm:text-2xl font-semibold text-[#111827] font-['Outfit'] tracking-tight flex items-center gap-2">
           <MessageCircle size={22} className="text-[#042C53]" /> Live chat
         </h1>

@@ -130,7 +130,7 @@ const AgentUniversitiesPage = () => {
   return (
     <div className="p-4 sm:p-6 lg:p-8 bg-[#F9FAFB] min-h-screen space-y-6" data-testid="agent-universities-page">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="page-banner flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-[#111827] font-['Outfit'] tracking-tight">
             Malaysian Partner Universities
@@ -140,7 +140,7 @@ const AgentUniversitiesPage = () => {
           </p>
         </div>
         <div className="flex items-center gap-2 text-xs text-gray-600">
-          <span className="bg-white border border-gray-200 px-3 py-2 rounded-lg font-medium">
+          <span className="banner-chip bg-white border border-gray-200 px-3 py-2 rounded-lg font-medium">
             <span className="font-bold text-[#042C53]">{totalCount || stats.active}</span> Malaysian universities
           </span>
           <Button

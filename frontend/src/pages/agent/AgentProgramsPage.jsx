@@ -133,7 +133,7 @@ const AgentProgramsPage = () => {
   return (
     <div className="p-3.5 sm:p-6 lg:p-8 bg-[#F9FAFB] min-h-screen space-y-4 sm:space-y-6" data-testid="agent-programs-page">
       {/* ── Page Header ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="page-banner flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-xl sm:text-2xl font-bold text-[#111827] font-['Outfit'] tracking-tight">
             Programs &amp; Courses
@@ -142,7 +142,7 @@ const AgentProgramsPage = () => {
             Search Malaysian university programs by qualification level, subject field, or institution, then apply directly.
           </p>
         </div>
-        <div className="text-xs text-gray-600 bg-white border border-gray-200 px-3 py-1.5 sm:py-2 rounded-lg font-medium w-fit shrink-0">
+        <div className="banner-chip text-xs text-gray-600 bg-white border border-gray-200 px-3 py-1.5 sm:py-2 rounded-lg font-medium w-fit shrink-0">
           <span className="font-bold text-[#042C53]">{totalCount}</span> {totalCount === 1 ? 'program' : 'programs'}
         </div>
       </div>

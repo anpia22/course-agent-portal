@@ -270,7 +270,7 @@ const StudentServicePage = () => {
 
   return (
     <div className="p-4 sm:p-6 lg:p-8 space-y-5" data-testid="student-service-page">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="page-banner flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold text-[#111827] font-['Outfit'] tracking-tight">Student Service</h1>
           <p className="text-sm text-[#6B7280] mt-1">Arrivals, airport pickup, accommodation and transport.</p>

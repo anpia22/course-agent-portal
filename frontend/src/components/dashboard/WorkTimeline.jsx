@@ -37,7 +37,7 @@ export const TodayPanel = ({ tiles, actions, events }) => {
         {tiles.map((t) => {
           const Icon = t.icon;
           const body = (
-            <div className="bg-white border border-slate-200 rounded-xl p-4 h-full hover:shadow-md hover:border-slate-300 transition-all">
+            <div className="bg-white border border-slate-200 border-t-4 border-t-[#042C53] rounded-xl p-4 h-full hover:shadow-md hover:border-slate-300 transition-all">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{t.label}</span>
                 <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: t.bg }}>
@@ -54,9 +54,9 @@ export const TodayPanel = ({ tiles, actions, events }) => {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
         <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-          <div className="flex items-center gap-2 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100">
+          <div className="flex items-center gap-2 px-4 sm:px-6 py-3.5 sm:py-4 bg-[#042C53]">
             <div className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
-            <h3 className="text-base font-semibold text-[#111827] font-['Outfit']">Needs your action</h3>
+            <h3 className="text-base font-semibold text-white font-['Outfit']">Needs your action</h3>
             {actionTotal > 0 && (
               <span className="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">{actionTotal}</span>
             )}
@@ -88,9 +88,9 @@ export const TodayPanel = ({ tiles, actions, events }) => {
         </div>
 
         <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-          <div className="flex items-center justify-between gap-2 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100">
-            <h3 className="text-base font-semibold text-[#111827] font-['Outfit']">Happened today</h3>
-            <span className="text-[10px] text-slate-400 font-medium uppercase tracking-wider">
+          <div className="flex items-center justify-between gap-2 px-4 sm:px-6 py-3.5 sm:py-4 bg-[#042C53]">
+            <h3 className="text-base font-semibold text-white font-['Outfit']">Happened today</h3>
+            <span className="text-[10px] text-blue-100 font-medium uppercase tracking-wider">
               {todayEvents.length} update{todayEvents.length === 1 ? '' : 's'}
             </span>
           </div>
@@ -196,9 +196,9 @@ export const HistoryPanel = ({ events, filters = FILTERS }) => {
       </ChartCard>
 
       <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-        <div className="flex flex-col lg:flex-row lg:flex-wrap lg:items-center lg:justify-between gap-3 px-4 sm:px-6 py-4 border-b border-slate-100">
+        <div className="flex flex-col lg:flex-row lg:flex-wrap lg:items-center lg:justify-between gap-3 px-4 sm:px-6 py-4 bg-[#042C53]">
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 min-w-0">
-            <h3 className="text-base font-semibold text-[#111827] font-['Outfit']">Timeline</h3>
+            <h3 className="text-base font-semibold text-white font-['Outfit']">Timeline</h3>
             <div className="scroll-row items-center gap-1 bg-slate-100 p-1 rounded-lg max-w-full">
               <Calendar className="w-3.5 h-3.5 text-slate-500 ml-1.5 mr-0.5" />
               {DATE_PRESETS.map((dp) => (
@@ -224,8 +224,8 @@ export const HistoryPanel = ({ events, filters = FILTERS }) => {
                 onClick={() => { setFilter(f.key); setLimit(25); }}
                 className={`text-xs font-semibold px-3 py-1.5 sm:py-1 rounded-full border whitespace-nowrap transition-colors ${
                   filter === f.key
-                    ? 'bg-[#042C53] text-white border-[#042C53]'
-                    : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
+                    ? 'bg-white text-[#042C53] border-white ring-2 ring-amber-400'
+                    : 'bg-transparent text-white border-white/40 hover:border-white'
                 }`}
               >
                 {f.label}
@@ -297,6 +297,6 @@ const EventRow = ({ event: e }) => {
 
 const SectionLabel = ({ children }) => (
   <div className="mb-2">
-    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{children}</span>
+    <span className="text-[10px] font-bold text-[#042C53] uppercase tracking-widest">{children}</span>
   </div>
 );

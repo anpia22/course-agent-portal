@@ -67,7 +67,7 @@ const EmailTemplatesPage = () => {
 
   return (
     <div className="p-4 sm:p-6 lg:p-8 max-w-4xl space-y-5" data-testid="email-templates-page">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="page-banner flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold text-[#111827] font-['Outfit'] tracking-tight">Email Templates</h1>
           <p className="text-sm text-[#6B7280] mt-1">Ready-made emails staff can send to students.</p>

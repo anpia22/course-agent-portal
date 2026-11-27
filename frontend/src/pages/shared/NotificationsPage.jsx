@@ -95,7 +95,7 @@ const NotificationsPage = () => {
 
   return (
     <div className="p-6 max-w-5xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <div className="page-banner flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <div>
           <h1 className="text-3xl font-bold font-['Outfit'] tracking-tight text-foreground">Notifications</h1>
           <p className="text-muted-foreground mt-1">Stay updated with your latest activities and alerts</p>

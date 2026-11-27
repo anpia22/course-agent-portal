@@ -91,6 +91,57 @@ code {
     }
 }
 
+/* Portal pages sit on a light QStudy-navy tint so white cards stand out.
+   Overrides the near-white background each page sets on its own wrapper. */
+@media screen {
+    [data-testid="dashboard-layout"] main,
+    [data-testid="dashboard-layout"] main .min-h-screen {
+        background-color: #E9EFF6;
+    }
+}
+
+/* QStudy navy banner behind page titles. Buttons and chips inside turn white so they stay readable. */
+.page-banner {
+    background: #042C53;
+    border-radius: 0.75rem;
+    padding: 1.25rem 1rem;
+    color: #fff;
+}
+
+@media (min-width: 640px) {
+    .page-banner {
+        padding: 1.5rem;
+    }
+}
+
+.page-banner-flush {
+    border-radius: 0;
+    padding: 0;
+}
+
+.page-banner h1,
+.page-banner h2,
+.page-banner h1 svg {
+    color: #fff;
+}
+
+.page-banner p,
+.page-banner .banner-muted {
+    color: #DBEAFE;
+}
+
+.page-banner button,
+.page-banner .banner-chip {
+    background-color: #fff;
+    border-color: #fff;
+    color: #042C53;
+}
+
+.page-banner button:hover {
+    background-color: #E6F1FB;
+    color: #042C53;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
     width: 6px;

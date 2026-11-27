@@ -284,9 +284,9 @@ const RolesGuidePage = () => {
 
   return (
     <div className="mx-auto flex flex-col gap-12 py-5 sm:py-8 md:py-10 px-3 sm:px-6" style={{ maxWidth: 1120 }}>
-      <header className="flex flex-col gap-4">
+      <header className="page-banner flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="text-[13px] text-slate-600">Help / Roles and Responsibilities</div>
+          <div className="banner-muted text-[13px] text-slate-600">Help / Roles and Responsibilities</div>
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -320,7 +320,7 @@ const RolesGuidePage = () => {
                 aria-pressed={on}
                 onClick={() => setSel(f.key)}
                 className="min-h-[40px] cursor-pointer rounded-full px-4 text-sm font-semibold"
-                style={{ border: `1px solid ${on ? '#0F172A' : '#CBD5E1'}`, background: on ? '#0F172A' : '#FFFFFF', color: on ? '#FFFFFF' : '#1E293B' }}
+                style={{ border: `1px solid ${on ? '#FBBF24' : '#CBD5E1'}`, background: on ? '#FBBF24' : '#FFFFFF', color: on ? '#042C53' : '#1E293B' }}
               >
                 {f.label}
               </button>

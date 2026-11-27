@@ -565,7 +565,7 @@ Please verify supporting corporate documents (bank statement header, SSM certifi
   return (
     <div className="bg-[#F9FAFB] min-h-screen font-sans pb-16" data-testid="settings-page">
       {/* Top Header */}
-      <div className="border-b border-slate-200 bg-white">
+      <div className="page-banner page-banner-flush border-b border-slate-200 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
             <div>
@@ -573,8 +573,8 @@ Please verify supporting corporate documents (bank statement header, SSM certifi
                 <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#042C53] bg-[#E6F1FB] px-2.5 py-0.5 rounded-md">
                   Account Center
                 </span>
-                <span className="text-xs text-slate-400">·</span>
-                <span className="text-xs text-slate-500 font-medium">{roleDisplayLabel}</span>
+                <span className="banner-muted text-xs text-slate-400">·</span>
+                <span className="banner-muted text-xs text-slate-500 font-medium">{roleDisplayLabel}</span>
               </div>
               <h1 className="text-xl sm:text-3xl font-semibold text-[#111827] font-['Outfit'] tracking-tight">
                 Settings & Preferences
@@ -587,7 +587,7 @@ Please verify supporting corporate documents (bank statement header, SSM certifi
             {/* Quick Agent ID / Staff Badge */}
             <div className="flex items-center gap-2 flex-wrap">
               {isAgent && user?.agentCode && (
-                <div className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-mono font-semibold">
+                <div className="banner-chip flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-mono font-semibold">
                   <span className="text-slate-400 font-sans text-[10px] uppercase font-bold tracking-wider">ID:</span>
                   <span className="text-[#042C53] font-bold">{user.agentCode}</span>
                 </div>
